@@ -217,6 +217,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .toc-m .toc button { font-size: 15px; min-height: 44px; display: flex; align-items: center; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 760px; }
 .pager[hidden] { display: none; }
+[data-if-counting][hidden] { display: none !important; }  /* privacy notes: shown by analytics.js only while visit counting is on */
 .pager a { text-decoration: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 44px; }
 .pager a:hover { border-color: var(--accent); }
 .pager small { display: block; color: var(--muted); font-size: 13px; }

@@ -1,6 +1,6 @@
 # Abhijit Deshpande — personal site
 
-A personal technology lab and journal. Plain HTML, CSS and vanilla JavaScript: no build step, package manager, backend, cookies, tracking or third-party requests.
+A personal technology lab and journal. Plain HTML, CSS and vanilla JavaScript: no build step, package manager, backend or cookies. Fonts and everything else are served from this domain; the only possible third-party request is the optional, cookie-free visit counter described under "Visit counts" below (off until you switch it on).
 
 Live at: https://abhijitdeshpande.in/
 
@@ -25,11 +25,13 @@ sitemap.xml               Public pages for search engines
 robots.txt                Points crawlers to the sitemap
 assets/site.css           Design system: colours, layout, light and dark theme
 assets/site.js            Mobile menu, sidebar sub-menu, "On this page", previous/next, back link
+assets/analytics.js       Optional visit counting (GoatCounter). Off until a site code is set in it
 assets/site-map.js        THE list of projects and notes used for navigation (see below)
 assets/favicon.svg        Logo ("ad" with a bat as the d); favicon-32.png and apple-touch-icon.png are exports of it
 assets/fonts/             Self-hosted fonts + SIL Open Font Licences
 assets/images/            Photos (resized, metadata removed); travel/ holds the trip photos
 preview.py                Local preview that also shows drafts (not needed on the public site)
+tools/stats.py            Prints a visit report from GoatCounter (needs an API key, see "Visit counts")
 tools/check_site.py       Checks links, images, navigation and placeholders before you upload
 .nojekyll                 Tells GitHub Pages to serve files as they are
 ```
@@ -111,6 +113,33 @@ Colours, fonts and spacing are variables at the top of `assets/site.css`. The si
 ## Fonts and privacy
 
 DM Sans, DM Mono and Playfair Display are served from `assets/fonts/` (Latin subset, WOFF2). No requests go to Google or any other third party.
+
+## Visit counts
+
+Counting is **off** until you set a GoatCounter site code. GitHub Pages keeps no visitor logs, so a counter is the only way to see traffic. This one uses [GoatCounter](https://www.goatcounter.com/): no cookies, nothing stored in the browser, no script loaded from a third party. `assets/analytics.js` sends one image request per page view to `https://<code>.goatcounter.com/count` with the path, title, referrer address (no query string), screen size and a bot flag.
+
+It never runs on localhost or any host other than `abhijitdeshpande.in` / `www.abhijitdeshpande.in`, and it skips visitors whose browser sends Do Not Track or Global Privacy Control. While counting is on, `analytics.js` also reveals the notes marked `data-if-counting` (the "Privacy and visit counts" section on the About page, the update at the end of the fonts note) and adds a "Privacy" link to every footer.
+
+**Switch on**
+
+1. Create a free site at goatcounter.com and verify the email. The site code is the part before `.goatcounter.com`.
+2. Put it between the quotes in `assets/analytics.js`: `var CODE = 'yourcode';`
+3. Push to `main`. Open the live site, then check the GoatCounter dashboard after a minute.
+4. In GoatCounter, add your own IP address under the ignore-IPs setting so your visits aren't counted, and turn on the email report you want (daily or weekly) in your user settings.
+
+**Switch off:** empty the quotes in `assets/analytics.js` and push. The notes and footer link disappear with it.
+
+**Report on demand**
+
+```bash
+# once: in GoatCounter, username (top menu) → API → new key with the read-statistics permission only
+export GOATCOUNTER_TOKEN=...        # keep it out of the repository and out of chat
+python tools/stats.py               # last 7 days vs the 7 before
+python tools/stats.py --days 30
+python tools/stats.py --json        # raw numbers
+```
+
+The report shows the total against the previous period, top pages, referrers, countries, browsers and systems, and any broken addresses people landed on (the 404 page reports each missing address as `/404/<address>`).
 
 ## Custom domain
 
