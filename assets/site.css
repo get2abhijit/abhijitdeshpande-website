@@ -299,3 +299,10 @@ mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 .2em; bord
   .layout { display: block; }
   body { background: #fff; color: #000; }
 }
+
+/* Collapsible setup steps (project pages) */
+.prose details.setup { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 0 0 12px; padding: 0 16px; }
+.prose details.setup summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; }
+.prose details.setup summary::before { content: "▸"; margin-right: 10px; transition: transform .15s; }
+.prose details.setup[open] summary::before { transform: rotate(90deg); }
+.prose details.setup[open] { padding-bottom: 4px; }
