@@ -97,7 +97,7 @@
                 </ul>
                 <p>The server address is:</p>
                 <pre><code>https://mcp.abhijitdeshpande.in/mcp</code></pre>
-                <p>You'll need an access code from me first (see <a class="inline-link" href="#access">Getting access</a>).</p>
+                <p>You can start for free as a Player without a code. Coach and Analyst need a personal access code from me (see <a class="inline-link" href="#access">Plans and access</a>).</p>
 
                 <details class="setup">
   <summary>Add it to Claude</summary>
@@ -105,7 +105,7 @@
                   <li>On claude.ai or the Claude desktop app, open <strong>Customize → Connectors</strong>.</li>
                   <li>Choose <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
                   <li>Paste the server address above and continue. Sign-in should show as OAuth; leave it as it is.</li>
-                  <li>Select <strong>Connect</strong>. A CricketIQ sign-in page opens: enter your access code.</li>
+                  <li>Select <strong>Connect</strong>. A CricketIQ sign-in page opens: enter your name, pick a plan, and add your access code if you have one.</li>
                   <li>In a chat, use the <strong>+</strong> button, then <strong>Connectors</strong>, and make sure CricketIQ is switched on.</li>
                 </ol>
                 <p>Claude's free plan allows one custom connector; paid plans allow more.</p>
@@ -117,30 +117,35 @@
                   <li>On chatgpt.com, go to <strong>Plugins</strong> (Apps on some plans) and choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
                   <li>Give it a name, such as CricketIQ, and paste the server address above.</li>
                   <li>Choose <strong>OAuth</strong> for authentication, accept the warning, and create it.</li>
-                  <li>Install it, sign in with your access code when asked, then pick CricketIQ in a chat (type <strong>@</strong>).</li>
+                  <li>Install it, sign in on the CricketIQ page when asked, then pick CricketIQ in a chat (type <strong>@</strong>).</li>
                 </ol>
                 <p>Custom MCP servers depend on your ChatGPT plan and workspace settings, and the menus move around. If you can't find the option, OpenAI's help pages have the current steps.</p>
 </details>
 
                 <details class="setup">
   <summary>Other AI tools and agents</summary>
-                <p>Any app that supports remote MCP servers with OAuth sign-in should work. Tools that let you set a header, such as Claude Code or Cursor, can also send the access code directly as a bearer token.</p>
+                <p>Any app that supports remote MCP servers with OAuth sign-in should work. Tools that let you set a header, such as Claude Code or Cursor, can also send a Coach or Analyst access code directly as a bearer token.</p>
 </details>
 
                 <h2 id="limits">What it can and can't do</h2>
                 <ul>
-                  <li><strong>Sign-in required.</strong> Access is by personal access code only, and I can switch it off at any time.</li>
+                  <li><strong>Sign-in required.</strong> Everyone signs in with their name. Coach and Analyst also need a personal access code, which can be switched off at any time.</li>
                   <li><strong>Read-only.</strong> Your assistant can look things up; it can't change anything in the database.</li>
                   <li><strong>Men's T20 internationals only.</strong> No women's cricket, ODIs, Tests or franchise leagues yet.</li>
                   <li><strong>Only as complete as the source.</strong> Everything comes from Cricsheet, refreshed daily. If a match isn't in Cricsheet, it isn't here. Cricsheet currently leaves out all matches involving Afghanistan's men's team, so those games, and other teams' games against Afghanistan, are missing.</li>
                   <li><strong>Small samples.</strong> Associate players often have only a handful of innings. A good assistant will say how many balls a figure is based on; if it doesn't, ask.</li>
-                  <li><strong>Two levels of access.</strong> Basic access covers the ready-made questions: batting and bowling figures, leaderboards, batter-versus-bowler matchups, team stats by phase and head-to-head records. Fuller access also lets the assistant write its own database queries for questions the ready-made tools don't cover.</li>
                   <li><strong>Free hosting.</strong> It runs on free tiers, so it can be slow on the first question, and may pause for a while if a month's free allowance runs out.</li>
                   <li><strong>AI can be wrong.</strong> The numbers come from the database, but the assistant's reading of them is its own. Check anything you plan to act on.</li>
                 </ul>
 
-                <h2 id="access">Getting access</h2>
-                <p>CricketIQ is free to try while it's in testing. To get an access code, <a class="inline-link" href="mailto:ad@abhijitdeshpande.in?subject=CricketIQ%20access">email me</a> with your name, your team or club, and what you'd like to use it for. I'll send you a personal code.</p>
+                <h2 id="access">Plans and access</h2>
+                <p>When you connect, the CricketIQ sign-in page asks for your name and which plan you'd like. Limits count questions your assistant sends to CricketIQ, per person per day.</p>
+                <ul>
+                  <li><strong>Player</strong> (free, no code, 15 a day): team records and win percentages, head-to-head results and team run rates by phase.</li>
+                  <li><strong>Coach</strong> (access code, 150 a day): everything in Player, plus batting and bowling figures with filters, leaderboards and batter-versus-bowler matchups.</li>
+                  <li><strong>Analyst</strong> (access code, 1,000 a day): everything in Coach, plus the assistant can write its own database queries for questions the ready-made tools don't cover.</li>
+                </ul>
+                <p>For a Coach or Analyst code, <a class="inline-link" href="mailto:ad@abhijitdeshpande.in?subject=CricketIQ%20access">email me</a> with your name, your team or club, and what you'd like to use it for. Ask your assistant to run <strong>my_plan</strong> any time to see your plan and how many questions you have left today.</p>
 
                 <h2>How it's built</h2>
                 <p>Python and DuckDB for the data and analysis, a Streamlit web app, and GitHub Actions that rebuild the database from Cricsheet every day. The MCP server is a small Python service on Vercel, with a sign-in page that turns access codes into standard OAuth tokens, so no accounts or passwords are stored anywhere.</p>
