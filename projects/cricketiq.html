@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CricketIQ — Abhijit Deshpande</title>
-  <meta name="description" content="Ball-by-ball men's T20 international analytics with player profiles, refreshed daily: a web app, and an MCP server for Claude and ChatGPT.">
+  <meta name="description" content="Ball-by-ball men's and women's T20 international analytics with player profiles, refreshed daily: a web app, and an MCP server for Claude and ChatGPT.">
   <meta name="author" content="Abhijit Deshpande">
   <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1a1f" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Abhijit Deshpande">
   <meta property="og:title" content="CricketIQ — Abhijit Deshpande">
-  <meta property="og:description" content="Ball-by-ball men's T20 international analytics with player profiles, refreshed daily: a web app, and an MCP server for Claude and ChatGPT.">
+  <meta property="og:description" content="Ball-by-ball men's and women's T20 international analytics with player profiles, refreshed daily: a web app, and an MCP server for Claude and ChatGPT.">
   <meta property="og:locale" content="en_GB">
   <link rel="canonical" href="https://abhijitdeshpande.in/projects/cricketiq.html">
   <meta property="og:url" content="https://abhijitdeshpande.in/projects/cricketiq.html">
@@ -68,7 +68,7 @@
                 <p class="cap">Cricket · Data · AI</p>
                 <h1 class="page-h1">CricketIQ</h1>
                 <p class="detail-status"><span class="status status-live">Live</span><span>A web app, and a data connection for your own AI assistant.</span></p>
-                <p class="lead">Men's T20 international cricket, ball by ball, with every player's batting hand and bowling style. Explore it in the app, or ask your own AI assistant about it in plain English.</p>
+                <p class="lead">Men's and women's T20 international cricket, ball by ball, with every player's batting hand and bowling style. Explore it in the app, or ask your own AI assistant about it in plain English.</p>
                 <div class="note-cta">
                   <a class="button button-dark" href="https://criciq-cricanalysisde.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
                   <a class="inline-link" href="#ask-your-ai">Use it from Claude or ChatGPT</a>
@@ -85,6 +85,7 @@
                   <li><strong>Fresh every day.</strong> New matches are picked up automatically each morning. No more waiting for me to update it by hand.</li>
                   <li><strong>Live player profiles.</strong> Batting hands and bowling styles now come straight from the player profiles project, matched on Cricsheet IDs, so matchup analysis covers nearly every ball.</li>
                   <li><strong>A calmer app.</strong> Redesigned for coaches and players: eight simple pages, a filter bar at the top, and plain-language takeaways before any charts or tables.</li>
+                  <li><strong>Women's T20 internationals.</strong> Every women's T20I in Cricsheet is now in, with its own player profiles. Pick Men or Women in the app; the men's figures are unchanged.</li>
                   <li><strong>Your own AI, not mine.</strong> The chatbot inside the app is gone. Instead, you can connect CricketIQ to the AI assistant you already use, described below.</li>
                 </ul>
 
@@ -94,7 +95,9 @@
                   <li>How does Germany's top order fare against left-arm spin in the powerplay?</li>
                   <li>Which Netherlands bowlers have the best death-overs economy since 2024?</li>
                   <li>Compare Scotland and Nepal's batting strike rates by phase.</li>
+                  <li>Which women's T20I openers score fastest in the powerplay since 2023?</li>
                 </ul>
+                <p>Questions are about men's cricket unless you mention women's: say "women's" and the assistant switches to the women's data.</p>
                 <p>The server address is:</p>
                 <pre><code>https://mcp.abhijitdeshpande.in/mcp</code></pre>
                 <p>You can start for free as a Player without a code. Coach and Analyst need a personal access code from me (see <a class="inline-link" href="#access">Plans and access</a>).</p>
@@ -131,7 +134,7 @@
                 <ul>
                   <li><strong>Sign-in required.</strong> Everyone signs in with their name. Coach and Analyst also need a personal access code, which can be switched off at any time.</li>
                   <li><strong>Read-only.</strong> Your assistant can look things up; it can't change anything in the database.</li>
-                  <li><strong>Men's T20 internationals only.</strong> No women's cricket, ODIs, Tests or franchise leagues yet.</li>
+                  <li><strong>T20 internationals only.</strong> Men's and women's, kept separate. No ODIs, Tests or franchise leagues yet.</li>
                   <li><strong>Only as complete as the source.</strong> Everything comes from Cricsheet, refreshed daily. If a match isn't in Cricsheet, it isn't here. Cricsheet currently leaves out all matches involving Afghanistan's men's team, so those games, and other teams' games against Afghanistan, are missing.</li>
                   <li><strong>Small samples.</strong> Associate players often have only a handful of innings. A good assistant will say how many balls a figure is based on; if it doesn't, ask.</li>
                   <li><strong>Free hosting.</strong> It runs on free tiers, so it can be slow on the first question, and may pause for a while if a month's free allowance runs out.</li>
