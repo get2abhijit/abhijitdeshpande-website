@@ -67,7 +67,7 @@
               <header class="article-head">
                 <p class="cap">Cricket · Open data · Work in progress</p>
                 <h1 class="page-h1">Who bats left, who bowls what</h1>
-                <p class="detail-status"><span class="status status-draft">In progress</span><span>A working demo. Plenty of gaps still to fill.</span></p>
+                <p class="detail-status"><span class="status status-draft">In progress</span><span>A working demo, men's and women's T20Is. Figures updated 10 December 2026.</span></p>
                 <p class="lead">Free ball-by-ball data tells you who scored the runs and who took the wickets. It doesn't tell you whether a batter was left-handed or whether a bowler delivered left-arm spin. I'm slowly filling in those gaps.</p>
                 <div class="note-cta">
                   <a class="button button-dark" href="https://get2abhijit.github.io/cricket-profiles-dashboard/" target="_blank" rel="noopener noreferrer">Player profiles demo <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -84,21 +84,31 @@
                 <p>If the data doesn't know who bowls left-arm orthodox, the analysis starts with guesswork. I'd rather it started with the facts.</p>
 
                 <h2>What it is</h2>
-                <p>A player register that sits on top of Cricsheet. For each player in men's T20 internationals, and now women's too, it records the batting hand, the bowling arm and style, and, where known, the playing role. Everything is keyed by the Cricsheet ID, so it lines up with the match data directly, and it can be downloaded as a spreadsheet.</p>
+                <p>A player register that sits on top of Cricsheet. For each player in men's and women's T20 internationals, it records the batting hand, the bowling arm and style, and, where known, the playing role. Everything is keyed by the Cricsheet ID, so it lines up with the match data directly, and it can be downloaded as a spreadsheet.</p>
 
                 <h2>The demo</h2>
-                <p>The Cricket Player Profiles demo covers close to 3,900 players across more than a hundred teams, with an overview by team, the mix of bowling styles, a searchable player table, and a review queue that lists the players still missing information, most-capped first.</p>
+                <p>The Cricket Player Profiles demo has a Men / Women switch. The men's side covers 3,927 players from 108 teams: everyone who has played a men's T20 international since the start of 2021. The women's side covers 2,422 players from 89 teams on the same basis. Each side has an overview by team, the mix of bowling styles, a searchable player table, and a review queue that lists the players still missing information, most-capped first.</p>
+                <p>Behind the demo, the dataset also keeps the earlier players whose last T20I came before 2021: 925 men and 387 women. That makes 4,852 men's and 2,809 women's profiles in all, built from the 3,665 men's and 2,251 women's T20 internationals in Cricsheet, up to 8 December and 27 November 2026 respectively.</p>
                 <p><a class="inline-link" href="https://get2abhijit.github.io/cricket-profiles-dashboard/" target="_blank" rel="noopener noreferrer">Open the Cricket Player Profiles demo <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
                 <p>The dashboard code is on <a class="inline-link" href="https://github.com/get2abhijit/cricket-profiles-dashboard" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>. The underlying data is kept separately, with restricted access. If you need access, please get in touch via the <a class="inline-link" href="../about.html#contact">contact page</a>.</p>
 
+                <h2>What's new since November</h2>
+                <ul>
+                  <li><strong>Women's T20 internationals.</strong> Added in December 2026: every women's T20I that Cricsheet publishes. The women's players are kept as a separate dataset with their own updates, so adding them didn't change a single men's figure.</li>
+                  <li><strong>In CricketIQ too.</strong> The women's profiles reached the <a class="inline-link" href="cricketiq.html">CricketIQ</a> app and its MCP server at the same time. Women's figures are one extra choice away; men's remain the default.</li>
+                  <li><strong>Matches Cricsheet doesn't have.</strong> 42 men's T20 internationals missing from Cricsheet, checked against published scorecards, now count towards caps and last-match dates. If Cricsheet later adds one of them, it is counted only once.</li>
+                  <li><strong>A second lookup source.</strong> Every day, players still missing information are looked up on <a class="inline-link" href="https://cricketdata.org/" target="_blank" rel="noopener noreferrer">CricketData.org <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>. A second free key raised that to 200 lookups a day; men's players go first and women's use whatever is left.</li>
+                </ul>
+
                 <h2>Where it stands</h2>
-                <p>Most of the well-known names are covered. Almost every player has a batting hand, and most have a bowling style recorded or are marked as non-bowlers. What's left is the long tail.</p>
+                <p>On the men's side, the well-known names are covered and the gaps are small. Of the 3,920 players matched to an online profile, 3,917 have a batting hand; 3,171 have a bowling style and 736 are recorded as non-bowlers, leaving 13 unknown. Seven players haven't been matched to any profile yet, and 238 have details I entered by hand.</p>
+                <p>The women's side is newer, and its long tail is longer. All 2,238 matched players have a batting hand; 1,760 have a bowling style and 475 are recorded as non-bowlers. But 184 players, mostly from associate teams such as Guernsey, Jersey and Norway, haven't been matched to any online profile yet.</p>
                 <p>The remaining gaps are mostly associate players whose profiles don't exist anywhere online, or exist in one place under a different spelling. No script solves that. It takes someone who knows the player, or a scorecard read carefully. So I go through the review queue by hand, a few players at a time, and once I've entered something it isn't overwritten by the next automatic update.</p>
 
                 <h2>Still plenty to do</h2>
                 <ul>
-                  <li>Close the remaining gaps, team by team, starting with the teams I know best.</li>
-                  <li>Playing roles: currently recorded for only about a third of the players.</li>
+                  <li>Close the remaining gaps, team by team, starting with the teams I know best, and work through the 184 unmatched women's players.</li>
+                  <li>Playing roles: recorded for about a third of the men (1,400) and a quarter of the women (573).</li>
                   <li>Put it to work where it was always meant to go: matchup analysis in <a class="inline-link" href="cricketiq.html">CricketIQ</a>.</li>
                 </ul>
                 <p>If you know a player whose batting hand or bowling style is missing or wrong, especially in associate cricket, I'd like to hear from you. <a class="inline-link" href="https://www.linkedin.com/in/get2abhijit/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> is the easiest way to reach me.</p>
