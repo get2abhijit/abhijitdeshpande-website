@@ -306,3 +306,11 @@ mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 .2em; bord
 .prose details.setup summary::before { content: "▸"; margin-right: 10px; transition: transform .15s; }
 .prose details.setup[open] summary::before { transform: rotate(90deg); }
 .prose details.setup[open] { padding-bottom: 4px; }
+
+/* CricketIQ plans: relative daily allowances */
+.plans { display: grid; gap: .6rem; margin: 1rem 0 1.25rem; }
+.plan { border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem; background: var(--surface); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.plan p { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.plan-x { font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .1rem .7rem; white-space: nowrap; }
+.plan-more { border-style: dashed; background: transparent; }
