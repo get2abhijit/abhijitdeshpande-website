@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Household Finance Tracker — Abhijit Deshpande</title>
-  <meta name="description" content="A household finance tracker in Google Sheets: quick entry from a phone form or a chat, a dashboard that compares periods, and a free template you can copy.">
+  <meta name="description" content="A household finance tracker in Google Sheets: a free phone app with Google sign-in, quick entry by text, a dashboard that compares periods, and a template you can copy.">
   <meta name="author" content="Abhijit Deshpande">
   <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1a1f" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Abhijit Deshpande">
   <meta property="og:title" content="Household Finance Tracker — Abhijit Deshpande">
-  <meta property="og:description" content="A household finance tracker in Google Sheets: quick entry from a phone form or a chat, a dashboard that compares periods, and a free template you can copy.">
+  <meta property="og:description" content="A household finance tracker in Google Sheets: a free phone app with Google sign-in, quick entry by text, a dashboard that compares periods, and a template you can copy.">
   <meta property="og:locale" content="en_GB">
   <link rel="canonical" href="https://abhijitdeshpande.in/household-finance-tracker.html">
   <meta property="og:url" content="https://abhijitdeshpande.in/household-finance-tracker.html">
@@ -67,11 +67,12 @@
               <header class="article-head">
                 <p class="cap">Personal finance · Google Sheets · Template</p>
                 <h1 class="page-h1">Household Finance Tracker</h1>
-                <p class="detail-status"><span class="status status-live">Live</span><span>Free template to copy.</span></p>
-                <p class="lead">A household finance tracker built on Google Sheets. Entering expenses takes seconds from a phone, and a dashboard shows where the money went.</p>
+                <p class="detail-status"><span class="status status-live">Live</span><span>Free template to copy. Phone app in early access.</span></p>
+                <p class="lead">A household finance tracker built on Google Sheets. Entering expenses takes seconds from a phone, and a dashboard shows where the money went. There is now a phone app on top of the sheet, and you can start with one Google sign-in.</p>
                 <div class="note-cta">
-          <a class="button button-dark" href="https://tinyurl.com/household-finance-tracker" target="_blank" rel="noopener noreferrer">Make your own copy <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-          <a class="text-link" href="#claude">How I add entries with Claude <span aria-hidden="true">↓</span></a>
+          <a class="button button-dark" href="https://expenses-app.abhijitdeshpande.in/" target="_blank" rel="noopener noreferrer">Open the phone app <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="text-link" href="https://tinyurl.com/household-finance-tracker" target="_blank" rel="noopener noreferrer">Or copy the template <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="text-link" href="#app">How the app works <span aria-hidden="true">↓</span></a>
         </div>
               </header>
               <div data-toc-m></div>
@@ -84,6 +85,35 @@
         <h2>Entering data is the point</h2>
         <p>You can type a row straight into the sheet, or use a simple, phone-friendly Google Form. Entries from the form land in the same table as typed ones, so there is only one place to look. Balances update from what you enter, and you can set up recurring payments so regular costs don’t need typing every month.</p>
         <p>I built it step by step with Claude, testing each change and fixing what broke along the way.</p>
+
+        <h2 id="app">The phone app</h2>
+        <p>The sheet is the source of truth. On top of it there is now a small app for your phone. It shows your balances, what is coming up, how much of each credit card limit is used, and lets you add, edit and delete transactions. It opens like any app from the home screen.</p>
+        <ul>
+          <li><strong>One sign-in.</strong> Continue with Google once. The app finds your sheet on its own, and on a new phone you just sign in again.</li>
+          <li><strong>Start fresh or use your own.</strong> Let the app create a ready-made sheet, or choose an existing one from your Google Drive. It is built for sheets laid out like the template below.</li>
+          <li><strong>Quick entry by text.</strong> Type <code>45 petrol Amazon CC</code> or <code>amex rewe 23,40</code>. Order, separators and account spelling are flexible, and a default account is used when you give none. Nicknames for accounts and categories live in the sheet.</li>
+          <li><strong>Clear at a glance.</strong> Upcoming payments and expected income, a plain percentage for each credit card, and colour only where it matters.</li>
+        </ul>
+        <h3>Get started</h3>
+        <ol>
+          <li>Open <a href="https://expenses-app.abhijitdeshpande.in/" target="_blank" rel="noopener noreferrer">the app<span class="visually-hidden"> (opens in a new tab)</span></a> and tap <strong>Continue with Google</strong>.</li>
+          <li>Google shows a warning that it has not verified the app. Tap <strong>Advanced</strong>, then <strong>Go to Household Expenses</strong>, and allow access. You do this once per Google account.</li>
+          <li>Choose <strong>Start fresh</strong>, or <strong>Choose from Google Drive</strong> to use a sheet you already have.</li>
+          <li>Add it to your home screen: in Chrome use ⋮ then Add to Home screen, in Safari use Share then Add to Home Screen.</li>
+        </ol>
+        <h3>Who can use it, and what it costs</h3>
+        <ul>
+          <li><strong>Anyone with a Google account can try it, and it is free.</strong> There is no fee to you or to me for this scale of use.</li>
+          <li><strong>Early access.</strong> Google allows an app that has not been through its review to be used by up to 100 people in total. That is why the warning appears. I have not applied for Google’s verification, which would remove the warning and the limit.</li>
+          <li><strong>Work or school accounts</strong> may be blocked by the administrator. A personal Google account always works.</li>
+          <li>You need no key, no setup and no download.</li>
+        </ul>
+        <h3>What it can see</h3>
+        <ul>
+          <li>It can use Google Sheets while you are signed in. It opens only the sheet you choose and writes only to the Transactions tab and the coupon table.</li>
+          <li>Your sheet data goes only between your phone and Google. My server only renews your Google sign-in so you are not asked every hour, and never sees your sheet or entries. It keeps no database.</li>
+          <li>There is no tracking and no advertising. Read the <a href="https://expenses-app.abhijitdeshpande.in/privacy.html" target="_blank" rel="noopener noreferrer">privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>, and remove the app’s access any time at <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        </ul>
 
         <h2>What’s in the template</h2>
         <ul>
@@ -118,6 +148,8 @@
         </ul>
 
         <h2>Try it</h2>
+        <p><strong>With the phone app:</strong> open the app, sign in with Google, choose Start fresh and add your first entry.</p>
+        <p><strong>With the full template:</strong></p>
         <ol>
           <li>Open the template link and make a copy in your own Google Drive.</li>
           <li>Run the setup wizard.</li>
@@ -128,13 +160,16 @@
         <h2>Good to know</h2>
         <ul>
           <li>Entry is manual. There is no bank sync.</li>
+          <li>The phone app is in early access, limited by Google to 100 users until it is verified, and shows an “unverified app” warning at first sign-in.</li>
+          <li>A sheet the app creates for you is simpler than the full template. The dashboard, weekly backups and setup wizard belong to the template.</li>
           <li>There is one currency per copy, and no conversion between currencies.</li>
-          <li>Google shows an “unverified app” warning once for each copy, when you authorise the script.</li>
+          <li>Google shows an “unverified app” warning once for each template copy, when you authorise its script.</li>
           <li>If your Google account is managed by a workplace or school, the administrator may block the script.</li>
         </ul>
       </div>
               <div class="note-cta note-cta-end">
-        <a class="button button-dark" href="https://tinyurl.com/household-finance-tracker" target="_blank" rel="noopener noreferrer">Make your own copy <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="button button-dark" href="https://expenses-app.abhijitdeshpande.in/" target="_blank" rel="noopener noreferrer">Open the phone app <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="text-link" href="https://tinyurl.com/household-finance-tracker" target="_blank" rel="noopener noreferrer">Or copy the template <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
             </article>
             <nav class="pager" aria-label="More projects" data-pager hidden></nav>
