@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var CODE = '';
+  var CODE = 'abhijitdeshpande';
   var HOSTS = ['abhijitdeshpande.in', 'www.abhijitdeshpande.in'];
 
   if (!CODE || !/^[a-z0-9][a-z0-9-]*$/i.test(CODE)) return;
