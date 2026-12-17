@@ -5,6 +5,10 @@
 // from (address only, no query string), your screen size and, for automated browsers, a bot flag.
 // No cookies, no localStorage, and no script is loaded from a third party.
 //
+// It can also show the site's total visitor count in the footer (SHOW_TOTAL below). That needs the
+// GoatCounter setting "Allow adding visitor counts on your website" (off by default); until it is on,
+// nothing is shown. The count is public and GoatCounter caches it for up to four hours.
+//
 // What it never does: run on localhost or any host not listed below, count visitors whose browser
 // sends Do Not Track or Global Privacy Control, or send query strings (?utm=... and similar).
 //
@@ -16,6 +20,7 @@
 
   var CODE = 'abhijitdeshpande';
   var HOSTS = ['abhijitdeshpande.in', 'www.abhijitdeshpande.in'];
+  var SHOW_TOTAL = true;
 
   if (!CODE || !/^[a-z0-9][a-z0-9-]*$/i.test(CODE)) return;
 
@@ -73,4 +78,20 @@
   img.src = 'https://' + CODE + '.goatcounter.com/count?' + params.map(function (kv) {
     return kv[0] + '=' + encodeURIComponent(kv[1]);
   }).join('&');
+
+  // Public visitor total in the footer. Silent on any failure (setting off, offline, odd reply).
+  if (SHOW_TOTAL && links && window.fetch) {
+    fetch('https://' + CODE + '.goatcounter.com/counter/TOTAL.json', { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var n = d && typeof d.count === 'string' ? d.count.trim() : '';
+        if (!/^[0-9][0-9,.\u00a0 ]*$/.test(n) || n === '0') return;
+        var span = document.createElement('span');
+        span.className = 'visit-total';
+        span.textContent = n + ' visitors';
+        links.parentNode.insertBefore(span, links);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-if-total]'), function (el) { el.hidden = false; });
+      })
+      .catch(function () { /* show nothing */ });
+  }
 })();
