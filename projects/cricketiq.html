@@ -86,6 +86,7 @@
                   <li><strong>Live player profiles.</strong> Batting hands and bowling styles now come straight from the player profiles project, matched on Cricsheet IDs, so matchup analysis covers nearly every ball.</li>
                   <li><strong>A calmer app.</strong> Redesigned for coaches and players: eight simple pages, a filter bar at the top, and plain-language takeaways before any charts or tables.</li>
                   <li><strong>Women's T20 internationals.</strong> Every women's T20I in Cricsheet is now in, with its own player profiles. Pick Men or Women in the app; the men's figures are unchanged.</li>
+                  <li><strong>Wagon wheels.</strong> See where batters hit the ball, and where bowlers get hit, wherever shot data exists. That is mostly matches between full members for now; many associate games have none yet.</li>
                   <li><strong>Your own AI, not mine.</strong> The chatbot inside the app is gone. Instead, you can connect CricketIQ to the AI assistant you already use, described below.</li>
                 </ul>
 
@@ -146,7 +147,7 @@
                 <div class="plans">
                   <div class="plan"><div class="plan-top"><strong>Player</strong><span class="plan-x">1×</span></div><p>Free, no code. Team records, head-to-head results and run rates by phase.</p></div>
                   <div class="plan"><div class="plan-top"><strong>Coach</strong><span class="plan-x">5×</span></div><p>Access code. Adds batting and bowling stats, leaderboards and batter-versus-bowler matchups.</p></div>
-                  <div class="plan"><div class="plan-top"><strong>Analyst</strong><span class="plan-x">20×</span></div><p>Access code. Adds custom questions on the ball-by-ball data. Answers only; the database itself is never shared.</p></div>
+                  <div class="plan"><div class="plan-top"><strong>Analyst</strong><span class="plan-x">20×</span></div><p>Access code. Adds custom questions on the ball-by-ball data, including wagon wheels. Answers only; the database itself is never shared.</p></div>
                   <div class="plan plan-more"><div class="plan-top"><strong>Need more?</strong><span class="plan-x">No limit</span></div><p>For teams, boards and partners, by arrangement. <a class="inline-link" href="mailto:ad@abhijitdeshpande.in?subject=CricketIQ%20unlimited%20access">Talk to me</a>.</p></div>
                 </div>
                 <p>For a Coach or Analyst code, <a class="inline-link" href="mailto:ad@abhijitdeshpande.in?subject=CricketIQ%20access">email me</a> with your name, your team or club, and what you'd like to use it for. Ask your assistant to run <strong>my_plan</strong> any time to see how much of today's allowance is left.</p>
@@ -155,7 +156,7 @@
                 <p>Python and DuckDB for the data and analysis, a Streamlit web app, and GitHub Actions that rebuild the database from Cricsheet every day. The MCP server is a small Python service on Vercel, with a sign-in page that turns access codes into standard OAuth tokens, so no accounts or passwords are stored anywhere.</p>
 
                 <h2>Credits</h2>
-                <p>Match data comes from Cricsheet. Playing styles come from my player profiles project. This is an independent passion project, not affiliated with Cricsheet, Anthropic, OpenAI or any cricket board.</p>
+                <p>Match data comes from Cricsheet. Playing styles come from my player profiles project. Shot directions come from ESPNcricinfo, via the <a class="inline-link" href="https://www.kaggle.com/datasets/ariadaikalam/the-ultimate-ball-by-ball-cricket-dataset" target="_blank" rel="noopener noreferrer">Ultimate Ball-by-Ball Cricket Dataset</a>, and are used non-commercially. This is an independent passion project, not affiliated with Cricsheet, Anthropic, OpenAI or any cricket board.</p>
               </div>
               <ul class="detail-meta" aria-label="Technologies"><li>Python</li><li>DuckDB</li><li>Streamlit</li><li>MCP</li><li>Ball-by-ball data</li></ul>
               <div class="detail-links"><a href="https://criciq-cricanalysisde.streamlit.app/" target="_blank" rel="noopener noreferrer">Open application <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div>
